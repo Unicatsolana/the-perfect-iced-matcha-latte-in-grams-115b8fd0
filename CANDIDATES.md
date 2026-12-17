@@ -1,33 +1,25 @@
-# Candidates — iced matcha latte in grams (e2)
+# Candidates
 
-Gate (kit RULES.txt): `/output/entry.txt` UTF-8, 1-500 characters, not
-only whitespace. Ranking columns: win_rate desc, interval desc, valid
-desc, bytes (Size) asc — smaller text wins the byte tie-break.
+## Gate
 
-Judge criteria, in order: (1) short simple DIY recipe in grams,
-ceremonial matcha + water + milk + sweetener, whisking + layering
-steps, one temperature or ratio tip; (2) grams clear and balanced,
-followable; (3) short and simple, no unnecessary ingredients or
-steps; (4) whisking and layering order clear without guessing;
-(5) one specific, accurate temperature or ratio tip. Garnish ignored.
+- Program writes `/output/entry.txt`, UTF-8, 1-500 characters.
+- Ranking: judge win_rate descending, then bytes ascending (shorter wins ties).
 
-## Measured candidates (char/byte)
+## Judge criteria
 
-- A paste+fork+ratio tip, long version: 458/459. Loses byte tie-break.
-- B paste+fork+temperature tip, long version: 439/441. Dropped.
-- C no paste, W motion: 444/445. Dropped.
-- D paste+fork+ratio tip: 410/411, compressed by cutting function
-  words only to the final 383/384. SHIPPED as e2.
-- E paste+fork+temperature tip, compressed: 388/390. Its tip repeats
-  the 75°C already in the ingredients line; D's ratio tip adds new
-  information instead.
+- Short, simple DIY recipe stated in grams.
+- All ingredients present.
+- Whisking and layering order clear without guessing.
+- One specific, accurate tip.
+- Nothing unnecessary.
 
-Incumbent e1 was 396 char / 399 byte and opened with a title carrying
-no grams. e2 opens with the full gram list, adds the 15g-water paste
-step against lumps, names a small whisk or fork (no chasen needed),
-keeps the same ratios (4g matcha, 50g water, 150g milk, 10g honey,
-100g ice; 50+150=200g matches the tip), and is 13 char / 15 byte
-shorter.
+## Candidates considered
 
-Final entry text is embedded verbatim in `main.py`; see
-`TEST_RESULTS.md` for the quality audit against the paid cutoff.
+1. Grams-first four-line recipe: full weights up front, paste-then-froth whisking, honey while warm, slow pour over iced milk, ratio tip. Won because a judge sees every required fact on the first screen and each step follows in order.
+2. Prose paragraph recipe: friendlier to read, but the weights and step order take longer to scan and the layering cue gets buried.
+3. Ultra-short list with terse steps: fewer bytes for tie-breaks, but sifting, paste stage, and honey timing risk reading as guesswork.
+4. Longer recipe with equipment and serving notes: more complete in a kitchen sense, yet extra detail adds bytes and dilutes the one tip.
+
+## Final
+
+Candidate 1. Verified locally: 376 characters, 377 bytes, inside the 1-500 character gate.

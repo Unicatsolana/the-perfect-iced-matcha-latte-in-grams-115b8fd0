@@ -1,42 +1,31 @@
-"""Write the iced matcha latte entry to /output/entry.txt.
-
-Gate: UTF-8 text, 1-500 characters. Ranking is win_rate desc with
-bytes ascending as the tie-break, so the recipe stays short: grams
-first, a 15g-water paste step against lumps, whisk then layer, and
-one ratio tip. Falls back to ./output when /output is not writable.
-"""
+"""Write the iced matcha latte entry to /output/entry.txt."""
 
 import os
 
-# Locked entry text (383 chars / 384 bytes): do not reword. The ratios
-# are consistent -- 50g water + 150g milk = the 200g in the tip, and
-# the 15g paste water is part of the 50g, not extra.
-ENTRY = """4g ceremonial matcha, 50g water at 75°C, 150g cold whole milk, 10g honey, 100g ice.
-1. Sift matcha in a bowl; whisk in 15g water to a lump-free paste (small whisk or fork), then the rest, 20 seconds, until frothy. Stir in honey while warm.
-2. Ice and milk in a glass; pour matcha slowly over ice to layer. Stir, drink.
-Tip: 4g matcha to 200g water and milk stays strong as ice melts."""
+MIN_CHARS = 1
+MAX_CHARS = 500
 
-PRIMARY_DIR = "/output"
-ENTRY_NAME = "entry.txt"
+ENTRY = """Ceremonial matcha 4g, water 50g at 75°C, cold whole milk 150g, honey 10g, ice 100g.
+1. Sift matcha; whisk with 15g water to a lump-free paste (small whisk or fork), add rest, whisk ~20 seconds till frothy; stir honey in while warm.
+2. Put ice and milk in a glass; pour matcha slowly over ice to layer; stir and drink.
+Tip: 4g per 200g water-and-milk stays strong as ice melts."""
 
 
-def write_entry(out_dir):
-    """Write ENTRY into out_dir/entry.txt and return the path."""
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, ENTRY_NAME)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    return path
+def check_gate(text):
+    if not MIN_CHARS <= len(text) <= MAX_CHARS:
+        raise ValueError(f"entry length {len(text)} outside {MIN_CHARS}-{MAX_CHARS}")
+    return text
 
 
 def main():
-    try:
-        path = write_entry(PRIMARY_DIR)
-    except OSError:
-        here = os.path.dirname(os.path.abspath(__file__))
-        path = write_entry(os.path.join(here, "output"))
+    check_gate(ENTRY)
+    out_dir = "/output" if os.path.isdir("/output") else "./output"
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
     print(path)
-    print(len(ENTRY), len(ENTRY.encode("utf-8")))
+    print(f"chars={len(ENTRY)} bytes={len(ENTRY.encode('utf-8'))}")
 
 
 if __name__ == "__main__":
