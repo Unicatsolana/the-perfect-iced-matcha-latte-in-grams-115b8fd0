@@ -2,39 +2,38 @@
 
 Bounty u-anhtan7d123-the-perfect-iced-matcha-latte-in-grams-115b8fd0, paid 5, blind round 2026-12-17T08:02Z, deadline 2026-12-18T00:02Z.
 
-## Batas kit, diverifikasi dari RULES.txt + competition.yaml sendiri
-- Gate: /output/entry.txt UTF-8, 1-500 karakter, bukan hanya whitespace. Tidak ada aturan satu baris.
-- Urutan kolom yaml: win_rate desc, interval low/high desc, valid desc, bytes (Size) ASC. Teks lebih kecil menang tie-break byte.
-- Kriteria juri berurutan: (1) resep DIY pendek sederhana dalam gram, ceremonial matcha + water + milk + sweetener, langkah whisking + layering, satu tip suhu/rasio; (2) gram jelas dan seimbang, bisa diikuti; (3) pendek sederhana, tanpa bahan/langkah tak perlu; (4) whisking dan layering urutan jelas tanpa menebak; (5) satu tip suhu/rasio spesifik dan akurat. Garnish tidak dihitung.
+## Kit limits, verified from RULES.txt + competition.yaml
+- Gate: /output/entry.txt UTF-8, 1-500 characters, not only whitespace. No one-line rule.
+- Ranking columns: win_rate desc, interval low/high desc, valid desc, bytes (Size) ASC. Smaller text wins the byte tie-break.
+- Judge criteria in order: (1) short simple DIY recipe in grams, ceremonial matcha + water + milk + sweetener, whisking + layering steps, one temperature or ratio tip; (2) grams clear and balanced, followable; (3) short and simple, no unnecessary ingredients or steps; (4) whisking and layering order clear without guessing; (5) one specific, accurate temperature or ratio tip. Garnish ignored.
 
-## Angka yang dilawan
-- Cutoff paid5 estimasi winrate 0,70-0,88.
-- Incumbent makefun-matcha2-tools/best_entry.txt: 396 char / 399 byte, prediksi terkalibrasi 0,58, gap -0,12..-0,30, prediksi rank 8-22. Di luar paid5.
-- Pelajaran Spreadsheet rank6606 dipakai: screening membunuh entry utility sebelum blind rounds, turnamen internal nol korelasi final, prediksi cap 0,60 tanpa skor ronde nyata.
+## Numbers to beat
+- Paid-5 cutoff estimated winrate 0.70-0.88.
+- Incumbent e1: 396 char / 399 byte, calibrated prediction 0.58, gap -0.12..-0.30, predicted rank 8-22. Outside paid 5.
+- Internal tournaments do not predict judged finals; calibrated prediction is capped at 0.60 without a real round score (judged calibration -0.12..-0.30).
 
-## Kandidat e2 yang diukur (char/byte)
-- A paste+fork+tip rasio versi panjang: 458/459. Kalah tie-break, buang.
-- B paste+fork+tip suhu versi panjang: 439/441. Buang.
-- C tanpa paste, W motion: 444/445. Buang.
-- D paste+fork+tip rasio: 410/411, dikompres kata fungsi saja jadi final 383/384.
-- E paste+fork+tip suhu terkompres: 388/390. Tipnya mengulang 75°C dari langkah, informasi baru lebih sedikit dari tip rasio D.
+## Measured candidates (char/byte)
+- A paste+fork+ratio tip, long: 458/459. Loses byte tie-break, dropped.
+- B paste+fork+temperature tip, long: 439/441. Dropped.
+- C no paste, W motion: 444/445. Dropped.
+- D paste+fork+ratio tip: 410/411, compressed by cutting function words only to the final 383/384.
+- E paste+fork+temperature tip, compressed: 388/390. Tip repeats the 75°C in the ingredients line; D's ratio tip adds new information.
 
-## Final e2 vs incumbent, per kriteria juri
-Teks final di makefun-matcha3-tools/best_entry.txt, tertanam persis di main.py. Hasil jalan lokal: /output/entry.txt sama persis dengan best_entry (match True), 383 char / 384 byte, gate 1-500 lolos. Selisih lawan incumbent: -13 char, -15 byte.
-- Kriteria 1: gram persis di baris pertama, lima bahan lengkap termasuk es dan honey sebagai sweetener, whisking dan layering eksplisit, satu baris Tip. Incumbent membuka dengan judul tanpa gram. e2 menang di layar pertama.
-- Kriteria 2: rasio incumbent dipertahankan persis, 4g matcha, 50g air, 150g susu, 10g honey, 100g es. Tidak ada klaim salah: 50+150=200g sesuai tip, 15g paste adalah bagian dari 50g air, honey diaduk saat hangat supaya larut, 75°C di bawah titik pahit 80°C ke atas. Seri bahan, e2 lebih eksplisit urutannya.
-- Kriteria 3: dua langkah bernomor sama, 15 byte lebih pendek. Sub-langkah paste adalah tambahan isi, dibayar dengan memangkas judul dan kata fungsi. Menang byte dan tie-break.
-- Kriteria 4: paste 15g dulu anti-gumpal, sisa air 20 detik sampai frothy, alat disebut small whisk or fork jadi tidak butuh chasen, es+susu dulu lalu matcha dituang pelan di atas es untuk layer. Incumbent tidak menyebut alat dan tidak punya anti-gumpal. e2 menang.
-- Kriteria 5: tip rasio 4g per 200g air+susu dengan alasan nyata, rasa tetap kuat saat es mencair dan mengencerkan. Incumbent tip suhu mengulang angka yang sudah ada di langkah 1. e2 menang informasi baru. Risiko terbaca dua tip karena 75°C ada di baris bahan; itu spesifikasi kuantitas resep, satu-satunya baris Tip adalah rasio.
+## Final e2 vs incumbent, per judge criterion
+Local run: /output/entry.txt is 383 char / 384 byte, gate 1-500 passes. Against incumbent: -13 char, -15 byte.
+- Criterion 1: exact grams in the first line, all five ingredients including ice and honey as sweetener, whisking and layering explicit, one Tip line. Incumbent opened with a title carrying no grams. e2 wins the first screen.
+- Criterion 2: incumbent ratios kept exactly, 4g matcha, 50g water, 150g milk, 10g honey, 100g ice. No false claim: 50+150=200g matches the tip, the 15g paste is part of the 50g water, honey stirred while warm so it dissolves, 75°C below the bitter 80°C+ range.
+- Criterion 3: same two numbered steps, 15 bytes shorter. The paste sub-step is paid for by cutting the title and function words. Wins bytes and the tie-break.
+- Criterion 4: 15g paste first against lumps, rest of the water whisked 20 seconds until frothy, tool named (small whisk or fork, no chasen needed), ice and milk first, matcha poured slowly over ice to layer. Incumbent named no tool and had no anti-lump step.
+- Criterion 5: ratio tip 4g per 200g water and milk with a real reason, flavour stays strong as ice melts and dilutes. Incumbent's temperature tip repeated a number already in step 1.
 
-## Prediksi terkalibrasi
-- Estimasi internal mentah: 0,82. Bukan prediksi, turnamen internal tidak dipakai sebagai prediktor final.
-- Kalibrasi judged turun 0,22 (band 0,12-0,30), cap 0,60 tanpa skor ronde nyata.
-- Prediksi titik: 0,60 (rentang 0,58-0,60), naik 0,02 dari incumbent 0,58 karena screening lebih lengkap dan byte lebih kecil, bukan karena gap tertutup.
-- Gap ke cutoff 0,70-0,88: -0,10 sampai -0,28. Masih di bawah garis paid.
-- Prediksi rank: 7-20 di field 40-100, di luar paid5. Peluang paid datang dari field kecil, bukan dari angka terkalibrasi.
-- Yang mengubah angka: skor ronde blind 2026-12-17T08:02Z menggantikan cap.
+## Calibrated prediction
+- Raw internal estimate 0.82 is not a prediction; internal tournament is not a final predictor.
+- Judged calibration -0.22 (band 0.12-0.30), cap 0.60 without a real round score.
+- Point prediction 0.60 (range 0.58-0.60), up 0.02 from incumbent 0.58 for fuller screening coverage and fewer bytes, not because the gap closed.
+- Gap to cutoff 0.70-0.88: -0.10 to -0.28. Still below the paid line.
+- Predicted rank 7-20 in a field of 40-100, outside paid 5. A paid place would come from a small field, not from the calibrated number.
+- What changes the number: the blind round score at 2026-12-17T08:02Z replaces the cap.
 
 ## Verdict
-SHIP e2 menggantikan incumbent: jelas lebih kuat di screening (gram baris pertama, urutan paste-whisk-layer benar, alat tanpa chasen, tidak ada klaim salah, tip rasio beralasan) DAN 15 byte lebih pendek. Prediksi tetap kalah paid5 pada angka terkalibrasi, gap -0,10..-0,28, rank prediksi 7-20.
-Tidak submit, tidak push, state.json dan antrean waiter tidak disentuh.
+SHIP e2 over the incumbent: stronger at screening (grams first line, paste-whisk-layer order right, tool named, no false claim, reasoned ratio tip) AND 15 bytes shorter. Prediction stays outside paid 5 on calibrated numbers, gap -0.10..-0.28, predicted rank 7-20.

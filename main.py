@@ -5,21 +5,24 @@ ENTRY = """4g ceremonial matcha, 50g water at 75°C, 150g cold whole milk, 10g h
 2. Ice and milk in a glass; pour matcha slowly over ice to layer. Stir, drink.
 Tip: 4g matcha to 200g water and milk stays strong as ice melts."""
 
+
+def write_entry(out_dir):
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    return path
+
+
 def main():
-    out_dir = "/output" if os.path.isdir("/output") or os.access("/", os.W_OK) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+        path = write_entry("/output")
     except OSError:
-        out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+        here = os.path.dirname(os.path.abspath(__file__))
+        path = write_entry(os.path.join(here, "output"))
     print(path)
     print(len(ENTRY), len(ENTRY.encode("utf-8")))
+
 
 if __name__ == "__main__":
     main()
